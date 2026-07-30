@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Tugas</title>
+    <style>
+        /* --- VARIABEL WARNA & TEMA --- */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --border-color: #e1e4e8;
+        }
+
+        body.mode-gelap {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary-color: #63a4ff;
+            --primary-hover: #4a90e2;
+            --border-color: #333;
+        }
+
+        /* --- STYLING DASAR --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn-kembali {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .btn-kembali:hover {
+            color: var(--primary-hover);
+        }
+
+        #btn-dark-mode {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #btn-dark-mode:hover {
+            background-color: var(--border-color);
+        }
+
+        /* --- KARTU DETAIL --- */
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            word-wrap: break-word;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input[type="date"], select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="date"]:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-utama {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 1rem;
+        }
+
+        .btn-utama:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-utama:active {
+            transform: scale(0.98);
+        }
+
+        /* Notifikasi Sukses */
+        .toast {
+            position: fixed;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4caf50;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .toast.muncul {
+            bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="index.html" class="btn-kembali">← Kembali ke List</a>
+            <button id="btn-dark-mode">☀️ Ubah Tema</button>
+        </header>
+
+        <main class="card">
+            <h1 id="judulTugas">Memuat nama tugas...</h1>
+            
+            <div class="form-group">
+                <label for="deskripsiTugas">📝 Catatan / Deskripsi</label>
+                <textarea id="deskripsiTugas" placeholder="Tambahkan detail atau langkah-langkah untuk tugas ini..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="deadlineTugas">📅 Tenggat Waktu (Deadline)</label>
+                <input type="date" id="deadlineTugas">
+            </div>
+
+            <div class="form-group">
+                <label for="prioritasTugas">🎯 Prioritas</label>
+                <select id="prioritasTugas">
+                    <option value="rendah">🟢 Rendah</option>
+                    <option value="sedang">🟡 Sedang</option>
+                    <option value="tinggi">🔴 Tinggi</option>
+                </select>
+            </div>
+
+            <button id="btn-simpan" class="btn-utama">💾 Simpan Perubahan</button>
+        </main>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="toast">Detail berhasil disimpan!</div>
+
+    <script>
+        // 1. Sinkronisasi Mode Gelap (Berbagi state dengan index.html)
+        const btnDarkMode = document.getElementById('btn-dark-mode');
+        if (localStorage.getItem('temaGelap') === 'aktif') {
+            document.body.classList.add('mode-gelap');
+            btnDarkMode.textContent = '☀️ Ubah Tema';
+        } else {
+            btnDarkMode.textContent = '🌙 Ubah Tema';
+        }
+
+        btnDarkMode.addEventListener('click', function() {
+            document.body.classList.toggle('mode-gelap');
+            if(document.body.classList.contains('mode-gelap')) {
+                btnDarkMode.textContent = '☀️ Ubah Tema';
+                localStorage.setItem('temaGelap', 'aktif');
+            } else {
+                btnDarkMode.textContent = '🌙 Ubah Tema';
+                localStorage.setItem('temaGelap', 'nonaktif');
+            }
+        });
+
+        // 2. Ambil parameter URL (contoh: detail.html?nama=Beli%20Susu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const namaTugasDariURL = urlParams.get('nama');
+
+        if (!namaTugasDariURL) {
+            document.getElementById('judulTugas').textContent = "Tugas tidak ditemukan!";
+            document.getElementById('btn-simpan').disabled = true;
+        } else {
+            document.getElementById('judulTugas').textContent = namaTugasDariURL;
+            muatDetailTugas();
+        }
+
+        // 3. Logika Menyimpan & Memuat Detail
+        function muatDetailTugas() {
+            // Kita membuat dictionary baru di localStorage khusus untuk detail
+            let semuaDetail = JSON.parse(localStorage.getItem('kumpulanDetailTugas')) || {};
+            
+            // Jika tugas ini sudah punya detail, isi formnya
+            if (semuaDetail[namaTugasDariURL]) {
+                let detailTugas = semuaDetail[namaTugasDariURL];
+                document.getElementById('deskripsiTugas').value = detailTugas.deskripsi || "";
+                document.getElementById('deadlineTugas').value = detailTugas.deadline || "";
+                document.getElementById('prioritasTugas').value = detailTugas.prioritas || "rendah";
+            }
+        }
+
+        document.getElementById('btn-simpan').addEventListener('click', function() {
+            let deskripsi = document.getElementById('deskripsiTugas').value;
+            let deadline = document.getElementById('deadlineTugas').value;
+            let prioritas = document.getElementById('prioritasTugas').value;
+
+            // Ambil semua detail yang ada, lalu update untuk tugas spesifik ini
+            let semuaDetail = JSON.parse(localStorage.getItem('kumpulanDetailTugas')) || {};
+            
+            semuaDetail[namaTugasDariURL] = {
+                deskripsi: deskripsi,
+                deadline: deadline,
+                prioritas: prioritas
+            };
+
+            localStorage.setItem('kumpulanDetailTugas', JSON.stringify(semuaDetail));
+            
+            // Tampilkan animasi notifikasi berhasil (Toast)
+            tampilkanToast();
+        });
+
+        function tampilkanToast() {
+            let toast = document.getElementById('toast');
+            toast.classList.add('muncul');
+            setTimeout(function() {
+                toast.classList.remove('muncul');
+            }, 3000); // Hilang otomatis setelah 3 detik
+        }
+    </script>
+</body>
+</html>

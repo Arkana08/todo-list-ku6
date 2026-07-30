@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wadah">
+        <h1>To-Do List Saya</h1>
+        <p id="subjudul"></p> <!-- Sapaan waktu otomatis -->
+        
+        <!-- Elemen Jam Digital -->
+        <div id="waktuSekarang" class="jam-digital"></div>
+        
+        <!-- Tombol Kontrol Atas & Backup -->
+        <div class="kontrol-atas">
+            <button id="btn-dark-mode">🌙 Ubah Tema</button>
+            <button id="btn-clear-all" style="background-color: #dc3545; color: white;">Hapus Semua</button>
+            <button id="btnExport">💾 Backup</button>
+            <button id="btnImportFake">📂 Pulihkan</button>
+            
+            <input type="file" id="inputImport" accept=".json" style="display: none;">
+        </div>
+
+        <!-- Input Tugas Baru & Kategori -->
+        <div class="input-container">
+            <div style="display: flex; gap: 8px; width: 100%;">
+                <input type="text" id="inputTugas" placeholder="Tambahkan tugas baru..." style="flex: 1;">
+                <select id="inputKategori" class="dropdown-kategori">
+                    <option value="">Pilih Kategori...</option>
+                    <option value="pekerjaan">💼 Pekerjaan</option>
+                    <option value="pribadi">👤 Pribadi</option>
+                    <option value="rumah">🏠 Rumah</option>
+                    <option value="belanja">🛒 Belanja</option>
+                </select>
+            </div>
+            <button onclick="tambahTugas()">Tambah</button>
+        </div>
+
+        <!-- Kolom Pencarian -->
+        <div class="wadah-pencarian">
+            <input type="text" id="inputPencarian" placeholder="🔍 Cari tugas...">
+        </div>
+
+        <!-- Tombol Filter Status -->
+        <div class="wadah-filter">
+            <button class="btn-filter" data-filter="semua">Semua</button>
+            <button class="btn-filter aktif" data-filter="aktif">Aktif</button>
+            <button class="btn-filter" data-filter="selesai">Selesai</button>
+        </div>
+
+        <!-- Tombol Filter Kategori -->
+        <div class="wadah-filter-kategori">
+            <button class="btn-filter-kategori aktif" data-kategori="semua">Semua Kategori</button>
+            <button class="btn-filter-kategori" data-kategori="pekerjaan">💼 Pekerjaan</button>
+            <button class="btn-filter-kategori" data-kategori="pribadi">👤 Pribadi</button>
+            <button class="btn-filter-kategori" data-kategori="rumah">🏠 Rumah</button>
+            <button class="btn-filter-kategori" data-kategori="belanja">🛒 Belanja</button>
+        </div>
+
+        <!-- Peringatan Tugas Terlewat (Banner Alert) -->
+        <div id="bannerPeringatan" style="display: none;">
+            ⚠️ Perhatian! Ada tugas yang sudah melewati batas waktu dan harus segera diselesaikan!
+        </div>
+
+        <!-- Indikator Statistik & Layar Kosong -->
+        <div style="margin-bottom: 15px; font-size: 13px; color: #666;">
+            <strong>Progres:</strong> <span id="teksProgres">0 dari 0 (0%)</span>
+            <div style="width: 100%; background: #eee; height: 6px; border-radius: 3px; margin-top: 5px;">
+                <div id="progressBar" style="width: 0%; height: 100%; background: #4a90e2; border-radius: 3px; transition: width 0.3s;"></div>
+            </div>
+        </div>
+
+        <!-- Tombol Pengurutan (Sorting) -->
+        <div class="wadah-sorting">
+            <button type="button" id="btnUrutDeadline" class="btn-sorting">📅 Urut Deadline</button>
+            <button type="button" id="btnUrutPrioritas" class="btn-sorting">🔥 Urut Prioritas</button>
+        </div>
+
+        <p id="emptyState" style="text-align: center; color: #888; display: none; font-style: italic;">Belum ada tugas di sini. Yay! 🎉</p>
+
+        <!-- Daftar Tugas -->
+        <ul id="daftarTugas">
+            <!-- List tugas muncul di sini -->
+        </ul>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

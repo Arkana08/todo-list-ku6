@@ -1,0 +1,472 @@
+/* =========================================
+   PENGATURAN UMUM & LAYOUT
+   ========================================= */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 0;
+    box-sizing: border-box;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.wadah {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+}
+
+/* Transisi halus elemen untuk perubahan tema */
+body, .wadah, input[type="text"], input[type="date"], textarea, button, li, .btn-ke-detail, .btn-kembali, select {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animasi fade-in saat halaman dibuka */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   INPUT & TOMBOL KONTROL
+   ========================================= */
+.kontrol-atas {
+    display: flex;
+    flex-wrap: wrap; /* Diperbarui agar turun ke bawah jika layar HP sempit */
+    justify-content: center;
+    gap: 10px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+input[type="text"], .dropdown-kategori {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.dropdown-kategori {
+    max-width: 150px;
+    cursor: pointer;
+}
+
+input[type="date"] {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* =========================================
+   DAFTAR TUGAS & ELEMEN DI DALAMNYA
+   ========================================= */
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f9f9f9;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    transition: all 0.4s ease-out; 
+    opacity: 1;
+    transform: scale(1);
+    cursor: grab; 
+}
+
+li:active {
+    cursor: grabbing;
+}
+
+/* Label Pembungkus Checkbox & Teks */
+.item-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0; /* Agar teks bisa menyesuaikan ruang dan tidak memaksa turun */
+    cursor: pointer;
+}
+
+.teks-tugas {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Membuat teks terpotong rapi jika terlalu panjang */
+}
+
+.selesai-coret {
+    text-decoration: line-through;
+    color: #888888 !important;
+}
+
+/* Wadah untuk Badge */
+.wadah-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    flex-wrap: wrap; /* Memungkinkan badge turun ke baris baru jika penuh */
+    justify-content: flex-end;
+}
+
+/* Wadah untuk Tombol Aksi (Detail & Hapus) */
+.wadah-aksi {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* Tombol Aksi */
+.btn-ke-detail {
+    font-size: 11px;
+    text-decoration: none;
+    background: #e9ecef;
+    color: #333;
+    padding: 6px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.btn-ke-detail:hover {
+    background: #dde2e6;
+}
+
+.btn-hapus {
+    background-color: #dc3545;
+}
+
+.btn-hapus:hover {
+    background-color: #a71d2a;
+}
+
+/* =========================================
+   MODE GELAP (DARK MODE)
+   ========================================= */
+body.mode-gelap {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.mode-gelap .wadah {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 8px rgba(255,255,255,0.05);
+}
+
+body.mode-gelap li {
+    background: #2a2a2a;
+    border-color: #333;
+}
+
+body.mode-gelap input[type="text"],
+body.mode-gelap input[type="date"],
+body.mode-gelap select {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+    color-scheme: dark;
+}
+
+body.mode-gelap .btn-ke-detail {
+    background: #444;
+    color: #fff;
+}
+
+body.mode-gelap .btn-ke-detail:hover {
+    background: #555;
+}
+
+/* =========================================
+   FITUR: LABEL PRIORITAS & KATEGORI
+   ========================================= */
+.badge-prioritas, .badge-kategori {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-prioritas.tinggi { background-color: #ffebee; color: #d32f2f; }
+.badge-prioritas.sedang { background-color: #fff8e1; color: #f57f17; }
+.badge-prioritas.rendah { background-color: #e8f5e9; color: #388e3c; }
+
+/* Warna khusus kategori */
+.badge-kategori { font-weight: normal; border: 1px solid transparent; }
+.badge-kategori.pekerjaan { background-color: #e0f7fa; color: #006064; border-color: #b2ebf2; }
+.badge-kategori.pribadi { background-color: #f3e5f5; color: #4a148c; border-color: #e1bee7; }
+.badge-kategori.rumah { background-color: #fff3e0; color: #e65100; border-color: #ffe0b2; }
+.badge-kategori.belanja { background-color: #e8f5e9; color: #1b5e20; border-color: #c8e6c9; }
+
+/* Warna khusus kategori untuk Mode Gelap */
+body.mode-gelap .badge-kategori.pekerjaan { background-color: #006064; color: #e0f7fa; border-color: #00838f; }
+body.mode-gelap .badge-kategori.pribadi { background-color: #4a148c; color: #f3e5f5; border-color: #6a1b9a; }
+body.mode-gelap .badge-kategori.rumah { background-color: #e65100; color: #fff3e0; border-color: #ef6c00; }
+body.mode-gelap .badge-kategori.belanja { background-color: #1b5e20; color: #e8f5e9; border-color: #2e7d32; }
+
+.item-label input[type="checkbox"]:checked ~ .badge-prioritas,
+.item-label input[type="checkbox"]:checked ~ .badge-deadline,
+.item-label input[type="checkbox"]:checked ~ .badge-kategori {
+    display: none !important;
+}
+
+/* =========================================
+   FITUR: BATAS WAKTU (DEADLINE)
+   ========================================= */
+.badge-deadline {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background-color: #e2e8f0;
+    color: #475569;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.badge-deadline.terlewat {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+body.mode-gelap .badge-deadline {
+    background-color: #334155;
+    color: #94a3b8;
+}
+
+body.mode-gelap .badge-deadline.terlewat {
+    background-color: #7f1d1d;
+    color: #fca5a5;
+    border-color: #991b1b;
+}
+
+/* =========================================
+   FITUR: BANNER PERINGATAN DEADLINE TERLEWAT
+   ========================================= */
+#bannerPeringatan {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+body.mode-gelap #bannerPeringatan {
+    background-color: #7f1d1d !important;
+    color: #fca5a5 !important;
+    border-color: #991b1b !important;
+}
+
+/* =========================================
+   FITUR: FILTER (STATUS & KATEGORI)
+   ========================================= */
+.wadah-filter, .wadah-filter-kategori {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Agar rapi jika layarnya kecil */
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.btn-filter, .btn-filter-kategori {
+    background-color: transparent;
+    border: 1px solid var(--border-color, #ccc);
+    color: var(--text-color, #333);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body.mode-gelap .btn-filter, 
+body.mode-gelap .btn-filter-kategori { 
+    color: #fff; 
+    border-color: #555; 
+}
+
+.btn-filter:hover, .btn-filter.aktif,
+.btn-filter-kategori:hover, .btn-filter-kategori.aktif {
+    background-color: var(--primary-color, #007bff);
+    color: white;
+    border-color: var(--primary-color, #007bff);
+}
+
+/* =========================================
+   FITUR: DRAG & DROP + ANIMASI HILANG
+   ========================================= */
+.sedang-ditarik {
+    opacity: 0.4;
+    border: 2px dashed var(--primary-color, #007bff) !important;
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#daftarTugas li.sembunyi-animasi {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+/* =========================================
+   FITUR: EDIT CEPAT (IN-PLACE EDIT)
+   ========================================= */
+.teks-tugas:not(.selesai-coret):hover {
+    cursor: pointer;
+}
+
+.teks-tugas.sedang-diedit {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border-bottom: 2px dashed var(--primary-color, #007bff);
+    outline: none;
+    padding: 2px 5px;
+    border-radius: 4px;
+    cursor: text;
+}
+
+body.mode-gelap .teks-tugas.sedang-diedit {
+    background-color: #333;
+    color: #fff;
+}
+
+/* =========================================
+   FITUR: PENCARIAN (SEARCH BAR)
+   ========================================= */
+.wadah-pencarian {
+    margin-bottom: 15px;
+}
+
+.wadah-pencarian input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.wadah-pencarian input:focus {
+    border-color: var(--primary-color, #007bff);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+body.mode-gelap .wadah-pencarian input {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+body.mode-gelap .wadah-pencarian input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.4);
+}
+
+/* =========================================
+   FITUR: TOMBOL SORTING (PENGURUTAN)
+   ========================================= */
+.wadah-sorting {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.wadah-sorting .btn-sorting {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #6c757d;
+}
+
+.wadah-sorting .btn-sorting:hover {
+    background-color: #5a6268;
+}
+
+/* =========================================
+   FITUR: JAM DIGITAL
+   ========================================= */
+.jam-digital {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+}
+
+body.mode-gelap .jam-digital {
+    color: #4a90e2; /* Biru yang lebih terang agar jelas di latar gelap */
+}
+
+/* =========================================
+   FITUR: EKSPOR & IMPOR DATA (BACKUP)
+   ========================================= */
+#btnExport {
+    background-color: #28a745; /* Hijau */
+    color: white;
+}
+
+#btnExport:hover {
+    background-color: #218838;
+}
+
+#btnImportFake {
+    background-color: #17a2b8; /* Biru tosca */
+    color: white;
+}
+
+#btnImportFake:hover {
+    background-color: #138496;
+}
